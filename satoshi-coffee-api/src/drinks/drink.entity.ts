@@ -1,8 +1,8 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
-@Entity()
+@Entity('drink')
 export class Drink {
-  @PrimaryGeneratedColumn({ name: 'pk_id' })
+  @PrimaryGeneratedColumn('uuid', { primaryKeyConstraintName: 'pk_drink_id' })
   id: number;
 
   @Column({ type: 'varchar', length: 100 })
