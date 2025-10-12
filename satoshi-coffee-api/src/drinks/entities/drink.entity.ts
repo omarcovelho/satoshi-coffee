@@ -3,7 +3,7 @@ import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateCol
 @Entity('drink')
 export class Drink {
   @PrimaryGeneratedColumn('uuid', { primaryKeyConstraintName: 'pk_drink_id' })
-  id: number;
+  id: string;
 
   @Column({ type: 'varchar', length: 100 })
   name: string;
