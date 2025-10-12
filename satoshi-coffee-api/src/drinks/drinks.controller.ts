@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
 import { DrinksService } from './drinks.service';
-import { Drink } from './drink.entity';
+import { Drink } from './entities/drink.entity';
 import { CreateDrinkDto } from './dto/create-drink.dto';
 import { UpdateDrinkDto } from './dto/update-drink.dto';
 
@@ -20,13 +20,13 @@ export class DrinksController {
   }
 
   @Get(':id')
-  async findOne(@Param('id', ParseIntPipe) id: number ): Promise<Drink> {
+  async findOne(@Param('id') id: string ): Promise<Drink> {
     return this.drinksService.findOne(id);
   }
 
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id') id: string,
     @Body() body: UpdateDrinkDto,
   ): Promise<Drink> {
     return this.drinksService.update(id, body);

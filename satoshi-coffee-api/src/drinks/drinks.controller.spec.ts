@@ -3,7 +3,7 @@ import { DrinksController } from './drinks.controller';
 import { INestApplication, NotFoundException, ValidationPipe } from '@nestjs/common';
 import { DrinksService } from './drinks.service';
 import { CreateDrinkDto } from './dto/create-drink.dto';
-import { Drink } from './drink.entity';
+import { Drink } from './entities/drink.entity';
 
 import request from 'supertest';
 import { UpdateDrinkDto } from './dto/update-drink.dto';

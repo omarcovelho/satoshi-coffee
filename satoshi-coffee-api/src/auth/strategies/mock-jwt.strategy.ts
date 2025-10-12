@@ -15,7 +15,7 @@ export class MockStrategy extends PassportStrategy(Strategy, 'jwt') {
     // This simulates what JwtStrategy.validate() would normally return
     let user = await this.usersService.findByUsername("admin@example.com");
     return {
-      userId: user?.id,
+      id: user?.id,
       email: user?.email
     };
   }

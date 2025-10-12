@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { DrinksService } from './drinks.service';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { Drink } from './drink.entity';
+import { Drink } from './entities/drink.entity';
 import { NotFoundException } from '@nestjs/common';
 
 describe('DrinksService', () => {

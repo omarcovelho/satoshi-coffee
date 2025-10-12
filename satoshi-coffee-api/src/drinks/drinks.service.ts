@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Drink } from './drink.entity';
+import { Drink } from './entities/drink.entity';
 import { Repository } from 'typeorm';
 import { promises } from 'dns';
 
@@ -17,13 +17,13 @@ export class DrinksService {
     return this.repo.find();
   }
 
-  async findOne(id: number): Promise<Drink> {
+  async findOne(id: string): Promise<Drink> {
     const drink = await this.repo.findOne({ where: { id } });
     if (!drink) throw new NotFoundException(`Drink with id ${id} not found`);
     return drink;
   }
 
-  async update(id: number, data: Partial<Drink>) {
+  async update(id: string, data: Partial<Drink>) {
     const drink = await this.findOne(id);
     Object.assign(drink, data);
     return this.repo.save(drink);
