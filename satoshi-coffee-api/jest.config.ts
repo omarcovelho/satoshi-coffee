@@ -10,6 +10,7 @@ const config: Config = {
   collectCoverage: true,
   collectCoverageFrom: [
     'src/**/*.ts',
+    '!src/database/**/*.*',
     '!src/main.ts',
     '!src/**/*.module.ts',
     '!src/app.controller.ts',
