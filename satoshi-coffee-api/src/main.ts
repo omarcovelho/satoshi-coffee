@@ -5,6 +5,8 @@ import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.setGlobalPrefix('api');
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true, // strip unknown props
@@ -12,6 +14,11 @@ async function bootstrap() {
       transform: true, // auto-transform payloads to DTO types
     }),
   );
+
+  app.enableCors({
+    origin: ['http://localhost:5173'], // endereço do seu SPA
+    credentials: true,
+  });
 
   await app.listen(process.env.PORT ?? 3000);
 }

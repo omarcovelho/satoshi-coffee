@@ -8,7 +8,7 @@ export class DrinkConsumed {
   @PrimaryGeneratedColumn('uuid', { primaryKeyConstraintName: 'pk_drink_consumed_id' })
   id: string;
 
-  @ManyToOne(() => User) // sem cascade
+  @ManyToOne(() => User, { eager: true })
   @JoinColumn({
     name: 'user_id',
     foreignKeyConstraintName: 'fk_drink_consumed_user_id',
