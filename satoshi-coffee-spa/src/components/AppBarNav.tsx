@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useQuery } from '@tanstack/react-query'
 import { todayCaffeine, dailyLimit } from '../api/consumption'
-import CaffeineGauge from './CaffeineGauge'
 import CaffeineFace from './CaffeineFace'
 
 export default function AppBarNav() {
@@ -76,6 +75,21 @@ export default function AppBarNav() {
                 }}
               >
                 Drinks
+              </Button>
+              {/* 🔹 New Balance button */}
+              <Button
+                color="inherit"
+                onClick={() => nav('/balance')}
+                sx={{
+                  borderBottom: isActive('/balance')
+                    ? '2px solid #C79548'
+                    : '2px solid transparent',
+                  borderRadius: 0,
+                  color: isActive('/balance') ? '#C79548' : '#F5E9DA',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                Balance
               </Button>
               <Button
                 color="inherit"
