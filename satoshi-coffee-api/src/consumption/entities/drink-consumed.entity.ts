@@ -2,6 +2,7 @@ import { User } from 'src/users/entities/user.entity';
 import {
   Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn,
 } from 'typeorm';
+import { Redeem } from './redeem.entity';
 
 @Entity('drink_consumed')
 export class DrinkConsumed {
@@ -21,6 +22,17 @@ export class DrinkConsumed {
   @Column({ type: 'int' })
   caffeineMg: number;
 
+  @Column({ default: false })
+  redeemed: boolean;
+
   @CreateDateColumn({ name: 'consumed_at', type: 'timestamp with time zone' })
   consumedAt: Date;
+
+  @ManyToOne(() => Redeem, { eager: false, nullable: true })
+  @JoinColumn({
+    name: 'redeem_id',
+    foreignKeyConstraintName: 'fk_drink_consumed_redeem_id',
+  })
+  redeemBy: Redeem;
+
 }

@@ -5,6 +5,7 @@ import SignUp from '../pages/SignUp'
 import Drinks from '../pages/Drinks'
 import History from '../pages/History'
 import ProtectedRoute from './ProtectedRoute'
+import BalancePage from '../pages/BalancePage'
 
 export default function AppRoutes() {
   return (
@@ -18,6 +19,16 @@ export default function AppRoutes() {
         element={
           <ProtectedRoute>
             <Drinks />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* 🔹 New Balance route */}
+      <Route
+        path="/balance"
+        element={
+          <ProtectedRoute>
+            <BalancePage />
           </ProtectedRoute>
         }
       />
