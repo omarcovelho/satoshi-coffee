@@ -7,6 +7,11 @@ export type Balance = {
   redeemableTokens: number
 }
 
+export async function redeemTokens() {
+  const { data } = await api.post('/balance/redeem')
+  return data
+}
+
 export async function getBalance(): Promise<Balance> {
   const { data } = await api.get('/balance')
   return data
