@@ -71,9 +71,6 @@ export class ConsumptionService {
             .select(['drink.caffeineMg'])
             .getMany()
 
-        console.log(drinks);
-        console.log(userId);
-
         return drinks.reduce((sum, d) => sum + d.caffeineMg, 0)
     }
 }

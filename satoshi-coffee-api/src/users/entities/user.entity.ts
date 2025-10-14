@@ -3,6 +3,7 @@ import { Exclude } from 'class-transformer';
 
 @Entity('user')
 @Unique('UQ_user_email', ['email']) 
+@Unique('UQ_wallet_address', ['walletAddress']) 
 export class User {
 
   @PrimaryGeneratedColumn('uuid', { primaryKeyConstraintName: 'pk_user_id' })
@@ -10,6 +11,12 @@ export class User {
 
   @Column({type: 'varchar'})
   email: string;
+
+  @Column({ nullable: true })
+  name?: string;
+
+  @Column({ type: 'varchar', nullable: true, unique: true })
+  walletAddress?: string | null;
 
   @Column()
   @Exclude()

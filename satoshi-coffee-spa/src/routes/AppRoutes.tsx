@@ -6,6 +6,7 @@ import Drinks from '../pages/Drinks'
 import History from '../pages/History'
 import ProtectedRoute from './ProtectedRoute'
 import BalancePage from '../pages/BalancePage'
+import UserProfile from '../pages/UserProfile'
 
 export default function AppRoutes() {
   return (
@@ -41,6 +42,15 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       />
+
+      <Route
+        path="/profile"
+        element={
+            <ProtectedRoute>
+            <UserProfile />
+            </ProtectedRoute>
+        }
+        />
     </Routes>
   )
 }

@@ -29,13 +29,11 @@ export async function listHistory(
 
 export async function todayCaffeine(): Promise<{ todayConsumed: number }> {
   const { data } = await api.get('/consumption/today')
-  console.log(data);
   return data
 }
 
 // 🔹 Get daily caffeine limit
 export async function dailyLimit(): Promise<{ dailyLimitMg: number }> {
   const { data } = await api.get('/consumption/daily-limit')
-  console.log(data);
   return data
 }

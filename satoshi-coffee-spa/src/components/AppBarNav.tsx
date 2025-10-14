@@ -1,4 +1,4 @@
-import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material'
+import { AppBar, Toolbar, Typography, Button, Box, Tooltip } from '@mui/material'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useQuery } from '@tanstack/react-query'
@@ -25,7 +25,6 @@ export default function AppBarNav() {
   const today = caffeine?.todayConsumed ?? 0
   const limit = limitData?.dailyLimitMg ?? 400
 
-  // ✅ Highlight function
   const isActive = (path: string) => location.pathname.startsWith(path)
 
   return (
@@ -47,14 +46,30 @@ export default function AppBarNav() {
 
         {authenticated && (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            {/* 🔹 Today summary + gauge */}
+            {/* 🔹 Today summary */}
             <Typography
               variant="body1"
               sx={{ color: '#F5E9DA', fontWeight: 500 }}
             >
               Today: <strong>{today}</strong> / {limit} mg
             </Typography>
-            <CaffeineFace value={today} limit={limit} />
+
+            {/* 🔹 Clickable CaffeineFace */}
+            <Tooltip title="View Profile" arrow>
+              <Box
+                onClick={() => nav('/profile')}
+                sx={{
+                  cursor: 'pointer',
+                  transition: 'transform 0.2s ease, filter 0.2s ease',
+                  '&:hover': {
+                    transform: 'scale(1.1)',
+                    filter: 'drop-shadow(0 0 6px #C79548)',
+                  },
+                }}
+              >
+                <CaffeineFace value={today} limit={limit} />
+              </Box>
+            </Tooltip>
           </Box>
         )}
 
@@ -76,7 +91,6 @@ export default function AppBarNav() {
               >
                 Drinks
               </Button>
-              {/* 🔹 New Balance button */}
               <Button
                 color="inherit"
                 onClick={() => nav('/balance')}
