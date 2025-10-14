@@ -8,10 +8,13 @@ import { User } from 'src/users/entities/user.entity';
 import { BalanceController } from './balance.controller';
 import { BalanceService } from './balance.service';
 import { Redeem } from './entities/redeem.entity';
+import { BlockChainService } from './block-chain.service';
+import { RedeemService } from './redeem.service';
+import { UsersModule } from 'src/users/users.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DrinkConsumed, Drink, User, Redeem])],
-  providers: [ConsumptionService, BalanceService],
+  imports: [UsersModule, TypeOrmModule.forFeature([DrinkConsumed, Drink, User, Redeem])],
+  providers: [ConsumptionService, BalanceService, BlockChainService, RedeemService],
   controllers: [ConsumptionController, BalanceController]
 })
 export class ConsumptionModule {}

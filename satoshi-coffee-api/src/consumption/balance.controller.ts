@@ -1,18 +1,20 @@
-import { Controller, Get, Req, UseGuards } from "@nestjs/common";
+import { Controller, Get, Post, Req, UseGuards } from "@nestjs/common";
 import { JwtAuthGuard } from "src/auth/guards/jwt.guart";
 import { BalanceService } from "./balance.service";
+import { User } from "src/auth/user.decorator";
+import { RedeemService } from "./redeem.service";
 
 @UseGuards(JwtAuthGuard)
 @Controller('balance')
 export class BalanceController {
     constructor(
-        private readonly balanceService: BalanceService
+        private readonly balanceService: BalanceService,
+        private readonly redeemService: RedeemService
     ) {}
 
     @Get()
-    @UseGuards(JwtAuthGuard)
-    async getDrinkBalance(@Req() req) {
-        const userId = req.user.id;
+    async getDrinkBalance(@User() user) {
+        const userId = user.id;
 
         // total drinks consumed by user
         const totalDrinks = await this.balanceService.countByUser(userId);
@@ -31,5 +33,17 @@ export class BalanceController {
             redeemableTokens,
         };
     }
+
+  @Post('redeem')
+  async redeem(@User() user) {
+
+    const result = await this.redeemService.redeemTokens(user);
+    return {
+      message: 'Redeem successful',
+      txHash: result.txHash,
+      tokensMinted: result.tokensMinted,
+      drinksRedeemed: result.drinksRedeemed,
+    };
+  }
 
 }
