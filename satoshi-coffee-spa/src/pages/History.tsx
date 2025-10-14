@@ -14,7 +14,6 @@ import { useState } from 'react'
 
 // 🔹 Color logic for caffeine levels
 function getCaffeineColor(consumedMg: number, limitMg = 400): string {
-    console.log(consumedMg, limitMg);
   const ratio = consumedMg / limitMg
   if (ratio <= 0.25) return '#4CAF50' // green
   if (ratio <= 0.5) return '#FFC107'  // yellow

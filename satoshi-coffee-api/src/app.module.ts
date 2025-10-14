@@ -18,7 +18,7 @@ import { ConsumptionModule } from './consumption/consumption.module';
             type: 'postgres',
             url: config.get<string>("DATABASE_URL"),
             autoLoadEntities: true,
-            synchronize: true
+            synchronize: false
         })
     }),
     DrinksModule,
